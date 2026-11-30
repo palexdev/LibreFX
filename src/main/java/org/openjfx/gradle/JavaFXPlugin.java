@@ -47,7 +47,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.openjfx.gradle.JavaFXOptions.MAVEN_JAVAFX_ARTIFACT_GROUP_ID;
+import static org.openjfx.gradle.JavaFXOptions.LIBREFX_GROUP_ID;
+import static org.openjfx.gradle.JavaFXOptions.OPENJFX_GROUP_ID;
 
 @NonNullApi
 public class JavaFXPlugin implements Plugin<Project> {
@@ -71,11 +72,14 @@ public class JavaFXPlugin implements Plugin<Project> {
 
         // Register 'JavaFXComponentMetadataRule' to add variant information to all JavaFX modules.
         // Future JavaFX versions could publish this information using Gradle Metadata.
-        for (JavaFXModule javaFXModule: JavaFXModule.values()) {
-            project.getDependencies().getComponents().withModule(
-                    MAVEN_JAVAFX_ARTIFACT_GROUP_ID + ":" + javaFXModule.getArtifactName(),
-                    JavaFXComponentMetadataRule.class);
-        }
+        registerMetadataRules(project, LIBREFX_GROUP_ID);
+        registerMetadataRules(project, OPENJFX_GROUP_ID);
+        project.afterEvaluate(p -> {
+            String groupId = javaFXOptions.getGroupId();
+            if (!LIBREFX_GROUP_ID.equals(groupId) && !OPENJFX_GROUP_ID.equals(groupId)) {
+                registerMetadataRules(p, groupId);
+            }
+        });
 
         // Only set the default 'configuration' to 'implementation' when the 'java' plugin is applied.
         // Otherwise, it won't exist. (Note: 'java' is implicitly applied by 'application' or 'java-library'
@@ -132,5 +136,13 @@ public class JavaFXPlugin implements Plugin<Project> {
                 Arrays.stream(JavaFXModule.values()).anyMatch(javaFXModule ->
                         javaFXModule.compareJarFileName(platform, jar.getName()) ||
                                 javaFXModule.getModuleJarFileName().equals(jar.getName()));
+    }
+
+    private static void registerMetadataRules(Project project, String groupId) {
+        for (JavaFXModule javaFXModule : JavaFXModule.values()) {
+            project.getDependencies().getComponents().withModule(
+                    groupId + ":" + javaFXModule.getArtifactName(),
+                    JavaFXComponentMetadataRule.class);
+        }
     }
 }

@@ -1,14 +1,12 @@
 plugins {
-    id 'com.gradle.plugin-publish' version '1.2.1'
-    id 'com.github.ben-manes.versions' version '0.47.0'
-    id 'com.github.hierynomus.license' version '0.16.1'
+    id 'com.gradle.plugin-publish' version '2.2.1'
 }
 
-group = 'org.openjfx'
-version = '0.1.1-SNAPSHOT'
+group = 'io.github.palexdev'
+version = '1.0.0'
 
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(11)
+tasks.withType(JavaCompile).configureEach {
+    options.release = 11
 }
 
 repositories {
@@ -31,36 +29,13 @@ tasks.named('test', Test) {
 gradlePlugin {
     plugins {
         javafxPlugin {
-            id = 'org.openjfx.javafxplugin'
-            displayName = 'JavaFX Gradle Plugin'
-            description = 'Plugin that makes it easy to work with JavaFX'
+            id = 'io.github.palexdev.librefx'
+            displayName = 'LibreFX Gradle Plugin'
+            description = 'JavaFX Gradle plugin for LibreFX, with a configurable groupId'
             implementationClass = 'org.openjfx.gradle.JavaFXPlugin'
-            website = 'https://github.com/openjfx/javafx-gradle-plugin'
-            vcsUrl = 'https://github.com/openjfx/javafx-gradle-plugin'
-            tags.set(['java', 'javafx'])
+            website = 'https://github.com/palexdev/LibreFX/tree/gradle-plugin'
+            vcsUrl = 'https://github.com/palexdev/LibreFX'
+            tags.set(['java', 'javafx', 'librefx'])
         }
-    }
-}
-
-publishing {
-    repositories {
-        maven {
-            url = "https://oss.sonatype.org/content/repositories/snapshots/"
-            def sonatypeUsername = providers.gradleProperty('sonatypeUsername')
-            def sonatypePassword = providers.gradleProperty('sonatypePassword')
-            if (sonatypeUsername.isPresent() && sonatypePassword.isPresent()) {
-                credentials {
-                    username = sonatypeUsername.get()
-                    password = sonatypePassword.get()
-                }
-            }
-        }
-    }
-}
-
-license {
-    skipExistingHeaders = true
-    mapping {
-        java = 'SLASHSTAR_STYLE'
     }
 }

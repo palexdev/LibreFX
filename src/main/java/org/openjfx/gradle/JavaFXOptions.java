@@ -53,8 +53,10 @@ import java.util.stream.Stream;
 
 abstract public class JavaFXOptions {
 
-    static final String MAVEN_JAVAFX_ARTIFACT_GROUP_ID = "org.openjfx";
+    static final String LIBREFX_GROUP_ID = "io.github.palexdev";
+    static final String OPENJFX_GROUP_ID = "org.openjfx";
     private static final String JAVAFX_SDK_LIB_FOLDER = "lib";
+    private String groupId = LIBREFX_GROUP_ID;
     private final SetProperty<String> modules;
     private final Property<JavaFXPlatform> platform;
 
@@ -128,6 +130,14 @@ abstract public class JavaFXOptions {
 
     public void setVersion(String version) {
         this.version = version;
+    }
+
+    public String getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
     }
 
     /**
@@ -209,7 +219,7 @@ abstract public class JavaFXOptions {
                         .sorted()
                         .forEach(javaFXModule ->
                                 dependencySet.add(getDependencies().create(
-                                        MAVEN_JAVAFX_ARTIFACT_GROUP_ID + ":" +
+                                        getGroupId() + ":" +
                                                 javaFXModule.getArtifactName() + ":" +
                                                 getVersion())));
             } else {
