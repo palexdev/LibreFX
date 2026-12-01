@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'io.github.palexdev'
-version = '1.0.0'
+version = '1.0.1'
 
 tasks.withType(JavaCompile).configureEach {
     options.release = 11
@@ -32,7 +32,7 @@ gradlePlugin {
             id = 'io.github.palexdev.librefx'
             displayName = 'LibreFX Gradle Plugin'
             description = 'JavaFX Gradle plugin for LibreFX, with a configurable groupId'
-            implementationClass = 'org.openjfx.gradle.JavaFXPlugin'
+            implementationClass = 'io.github.palexdev.librefx.gradle.JavaFXPlugin'
             website = 'https://github.com/palexdev/LibreFX/tree/gradle-plugin'
             vcsUrl = 'https://github.com/palexdev/LibreFX'
             tags.set(['java', 'javafx', 'librefx'])

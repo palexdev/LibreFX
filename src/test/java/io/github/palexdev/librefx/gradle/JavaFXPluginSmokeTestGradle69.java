@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, Gluon
+ * Copyright (c) 2023, Gluon
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -27,17 +27,12 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.openjfx.gradle;
+package io.github.palexdev.librefx.gradle;
 
-class JavaFXPluginSmokeTestGradle87CC extends JavaFXPluginSmokeTest {
+class JavaFXPluginSmokeTestGradle69 extends JavaFXPluginSmokeTest {
 
     @Override
     protected String getGradleVersion() {
-        return "8.7";
-    }
-
-    @Override
-    protected boolean useConfigurationCache() {
-        return true;
+        return "6.9.4";
     }
 }

@@ -27,7 +27,7 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.openjfx.gradle;
+package io.github.palexdev.librefx.gradle;
 
 import com.google.gradle.osdetector.OsDetector;
 import com.google.gradle.osdetector.OsDetectorPlugin;
@@ -40,15 +40,15 @@ import org.gradle.api.provider.SetProperty;
 import org.gradle.api.tasks.JavaExec;
 import org.gradle.api.tasks.SourceSetContainer;
 import org.gradle.util.GradleVersion;
-import org.openjfx.gradle.metadatarule.JavaFXComponentMetadataRule;
+import io.github.palexdev.librefx.gradle.metadatarule.JavaFXComponentMetadataRule;
 
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.openjfx.gradle.JavaFXOptions.LIBREFX_GROUP_ID;
-import static org.openjfx.gradle.JavaFXOptions.OPENJFX_GROUP_ID;
+import static io.github.palexdev.librefx.gradle.JavaFXOptions.LIBREFX_GROUP_ID;
+import static io.github.palexdev.librefx.gradle.JavaFXOptions.OPENJFX_GROUP_ID;
 
 @NonNullApi
 public class JavaFXPlugin implements Plugin<Project> {

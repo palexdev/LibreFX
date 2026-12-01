@@ -27,7 +27,7 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.openjfx.gradle.metadatarule;
+package io.github.palexdev.librefx.gradle.metadatarule;
 
 import org.gradle.api.artifacts.CacheableRule;
 import org.gradle.api.artifacts.ComponentMetadataContext;
@@ -36,7 +36,7 @@ import org.gradle.api.artifacts.ComponentMetadataRule;
 import org.gradle.api.model.ObjectFactory;
 import org.gradle.nativeplatform.MachineArchitecture;
 import org.gradle.nativeplatform.OperatingSystemFamily;
-import org.openjfx.gradle.JavaFXPlatform;
+import io.github.palexdev.librefx.gradle.JavaFXPlatform;
 
 import javax.inject.Inject;
 

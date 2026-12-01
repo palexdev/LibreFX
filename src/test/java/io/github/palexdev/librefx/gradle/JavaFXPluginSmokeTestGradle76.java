@@ -27,12 +27,12 @@
  * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-package org.openjfx.gradle;
+package io.github.palexdev.librefx.gradle;
 
-class JavaFXPluginSmokeTestGradle69 extends JavaFXPluginSmokeTest {
+class JavaFXPluginSmokeTestGradle76 extends JavaFXPluginSmokeTest {
 
     @Override
     protected String getGradleVersion() {
-        return "6.9.4";
+        return "7.6.1";
     }
 }
