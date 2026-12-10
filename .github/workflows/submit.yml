@@ -47,15 +47,26 @@ on:
       - main
       - 'jfx[0-9]+'
       - 'WIP*'
+  # LibreFX: run on pull requests to the release branches. Runs of outside contributors wait for the maintainer's approval (repository setting).
+  pull_request:
+    branches:
+      - 'release/**'
   # Enable triggering the workflow manually
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# LibreFX: a new push to a pull request cancels the run of its previous push. Every other run gets a group of its own, so pushes are not affected.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('{0}-pr-{1}', github.workflow, github.event.pull_request.number) || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   validation:
     name: "Gradle Wrapper Validation"
+    # LibreFX: a pull request from a branch of this repository is already tested by the push run of that branch. All the other jobs need this one, so they are skipped too.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
