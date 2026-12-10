@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in LibreFX does not work as it should
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: LibreFX version
+      placeholder: "27.3"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: With its version, and on Linux the desktop and whether it runs on X11 or Wayland.
+      placeholder: "Ubuntu 26.04, GNOME, Wayland"
+    validations:
+      required: true
+  - type: dropdown
+    id: openjfx
+    attributes:
+      label: Does it also happen with OpenJFX?
+      options:
+        - "Yes"
+        - "No, only with LibreFX"
+        - "I haven't checked"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: What happens, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example to reproduce it
+      description: A small example that reproduces the problem, as code or as a zipped Gradle or Maven project.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If they help.

@@ -1,18 +1,35 @@
-Contributing to OpenJFX 27 Updates
-==================================
+# Contributing to LibreFX
 
-The OpenJFX 27 Updates repository is _not_ accepting new contributions. If you are looking to contribute to OpenJFX, please visit [openjdk/jfx](https://github.com/openjdk/jfx) instead.
+LibreFX takes contributions as pull requests on GitHub. My time for LibreFX is limited, so reviews can take a while.
 
-Important bug fixes that have already been fixed in the mainline can be backported with prior approval. New fixes should first go into the mainline, and then can be considered for backporting. Approval from one of the project leads is required prior to creating the PR or integrating the fix.
+## What fits
 
-To backport a fix, import the patch from the jfx mainline into a branch of your personal fork of this repo. Then, create a [Backport Pull Request](https://wiki.openjdk.org/display/SKARA/Backports#Backports-BackportPullRequests), by creating the PR with the title:
+- Fixes and improvements for Linux, Windows and macOS. LibreFX is built and tested only on these platforms and I can't test iOS and Android, so I'm not sure yet about changes for them: open a discussion before working on one.
+- The `javafx.web` and `javafx.media` modules are not published for now: before working on them, ask in a discussion.
+- The public API can only grow: an application that works with OpenJFX must keep working with LibreFX. See [Following OpenJFX](README.md#following-openjfx).
+- Backports of OpenJFX fixes are welcome: say which OpenJFX commit or pull request they come from.
 
-```
-Backport LONG-COMMIT-HASH
-```
+## Pull requests
 
-where `LONG-COMMIT-HASH` is the long (40 char) commit hash of the fix as found in the main jfx repo. The Skara tooling will then note that it is a backport, and replace the title with the correct issue title.
+- Base the pull request on the current release branch, now `release/27`.
+- One topic per pull request, so that each one can be reviewed and merged on its own. A topic can touch several modules. If your change needs a fix that is a topic of its own, send the fix as a separate pull request, say so in the description of yours and keep yours as a draft until the fix is merged.
+- Describe what the change fixes, how to reproduce the problem and where you tested it: the operating system and its version, on Linux the desktop and whether it runs on X11 or Wayland, and the rendering pipeline when it matters. For changes to rendering or text, add screenshots from before and after.
+- Add tests when you can.
 
-If Skara detemines that the backport is clean, the bot will add the `clean` label and mark it as `ready` for integration. _If_ a project lead has approved
-this bug for inclusion in the current update release, a review of a clean backport is optional; such a backport may be integrated without further review. If
-there is any concern over the risk of the backport, please ask for a review.
+## Checks
+
+The pre-submit build and tests run on every pull request, on Linux, Windows and macOS, after I approve the run. Just to be clear, it is not a matter of trust: the run executes the code of the pull request on GitHub's machines, and this approval is how GitHub prevents their abuse. It also lets me start the runs when the runners, which are shared with my other projects, are free. Pull requests are reviewed once their checks pass.
+
+## Building
+
+LibreFX builds like OpenJFX, see [Building](README.md#building).
+
+## Bugs and questions
+
+Report bugs as issues, with the LibreFX version, the operating system, on Linux the desktop and X11 or Wayland, and a small example that reproduces the problem.
+
+Questions and ideas go to [Discussions](https://github.com/palexdev/LibreFX/discussions).
+
+## Security
+
+Do not report vulnerabilities in public issues: see [SECURITY.md](SECURITY.md).
