@@ -38,6 +38,12 @@ Against a native reference, the mean difference per pixel is 10 to 14 (out of 25
 - macOS builds and passes the unit tests, but nobody has checked it by hand (I don't have means to test it, sorry Apple guys).
 - The `javafx.web` and `javafx.media` modules are not published.
 
+## Following OpenJFX
+
+LibreFX is based on the latest stable OpenJFX version, including its update releases. When LibreFX moves to a new OpenJFX version, it brings all of its changes along, and only the latest version is maintained.
+
+The internals change as much as needed, but the public API only grows: an application that works with OpenJFX works with LibreFX without changes. When OpenJFX adds something that LibreFX already has, LibreFX takes the OpenJFX version as the base and keeps its own improvements on top.
+
 ## Usage
 
 Module names and packages are the same as in OpenJFX. Only the Maven group is different.
