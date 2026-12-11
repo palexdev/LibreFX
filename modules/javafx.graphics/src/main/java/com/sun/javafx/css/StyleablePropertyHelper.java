@@ -25,7 +25,6 @@
 
 package com.sun.javafx.css;
 
-import com.sun.javafx.util.Utils;
 import javafx.css.StyleableBooleanProperty;
 import javafx.css.StyleableDoubleProperty;
 import javafx.css.StyleableFloatProperty;
@@ -40,16 +39,11 @@ public final class StyleablePropertyHelper {
 
     private StyleablePropertyHelper() {}
 
-    static {
-        Utils.forceInit(StyleableBooleanProperty.class);
-        Utils.forceInit(StyleableDoubleProperty.class);
-        Utils.forceInit(StyleableFloatProperty.class);
-        Utils.forceInit(StyleableIntegerProperty.class);
-        Utils.forceInit(StyleableLongProperty.class);
-        Utils.forceInit(StyleableObjectProperty.class);
-        Utils.forceInit(StyleableStringProperty.class);
-    }
-
+    // Unlike the other helpers, this one must not force the initialization of its classes in a
+    // static initializer. Seven classes share it, so two threads that initialize two of them at
+    // the same time would deadlock, each holding a lock the other needs. It is not needed either:
+    // each class sets its accessor in its own static initializer, and equalsEndValue only gets
+    // instances, whose class is already initialized.
     private static Accessor booleanAccessor;
     private static Accessor doubleAccessor;
     private static Accessor floatAccessor;
